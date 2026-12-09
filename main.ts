@@ -23,6 +23,10 @@ if (LINE.includes("\n") || LINE.trim().length === 0) {
 if ((LINE.match(/[.!?]/g) ?? []).length !== 1 || !LINE.endsWith(".")) {
   throw new Error("entry must be a single sentence");
 }
+// A real sentence, not a fragment: at least ten words describing the upgrade.
+if (LINE.trim().split(/\s+/).length < 10) {
+  throw new Error("entry must be a full sentence describing the upgrade");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
