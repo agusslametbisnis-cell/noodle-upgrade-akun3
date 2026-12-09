@@ -19,6 +19,10 @@ if (LINE.length < 1 || LINE.length > 180) {
 if (LINE.includes("\n") || LINE.trim().length === 0) {
   throw new Error("entry must be a single non-blank line");
 }
+// One sentence: exactly one sentence-ending mark, at the end.
+if ((LINE.match(/[.!?]/g) ?? []).length !== 1 || !LINE.endsWith(".")) {
+  throw new Error("entry must be a single sentence");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
